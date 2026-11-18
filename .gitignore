@@ -30,3 +30,4 @@ build
 .netlify
 
 data-analysis/data
+data-analysis/llm-as-a-judge
