@@ -1,5 +1,5 @@
 exports.handler = async function (event, context) {
-    const apiKey = process.env.OPENAI_API_KEY; // Use environment variables for sensitive data
+    const apiKey = process.env.OPENAI_API_KEY_CUSTOM; // Use environment variables for sensitive data
     if (!apiKey) {
             return { statusCode: 500, body: JSON.stringify({ error: "OPENAI_API_KEY not set" }) };
         }

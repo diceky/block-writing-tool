@@ -17,7 +17,7 @@ exports.handler = async (event) => {
             messages
         } = JSON.parse(event.body);
 
-        const apiKey = process.env.OPENAI_API_KEY;
+        const apiKey = process.env.OPENAI_API_KEY_CUSTOM;
         if (!apiKey) {
             return { statusCode: 500, body: JSON.stringify({ error: "OPENAI_API_KEY not set" }) };
         }

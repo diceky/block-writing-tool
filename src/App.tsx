@@ -2982,20 +2982,24 @@ export default function App() {
                 <Settings size={20} />
               </button>
 
-              {/* Logging Toggle */}
-              <button
-                onClick={() => {
-                  if (loggingEnabled) {
-                    setShowStopLoggingConfirm(true);
-                  } else {
-                    setLoggingEnabled(true);
-                  }
-                }}
-                className={`px-3 py-1.5 rounded text-[12px] font-['Chivo:Bold',_sans-serif] ${loggingEnabled ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
-                title={loggingEnabled ? 'Stop logging' : 'Start logging'}
-              >
-                {loggingEnabled ? 'Stop Logging' : 'Start Logging'}
-              </button>
+              {import.meta.env.VITE_SHOW_LOGGING_TOGGLE === 'true' && (
+                <>
+                  {/* Logging Toggle */}
+                  <button
+                    onClick={() => {
+                      if (loggingEnabled) {
+                        setShowStopLoggingConfirm(true);
+                      } else {
+                        setLoggingEnabled(true);
+                      }
+                    }}
+                    className={`px-3 py-1.5 rounded text-[12px] font-['Chivo:Bold',_sans-serif] ${loggingEnabled ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                    title={loggingEnabled ? 'Stop logging' : 'Start logging'}
+                  >
+                    {loggingEnabled ? 'Stop Logging' : 'Start Logging'}
+                  </button>
+                </>
+              )}
 
               {loggingEnabled && (
                 <>
